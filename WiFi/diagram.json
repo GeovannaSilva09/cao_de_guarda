@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "author": "Geovanna Sousa",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -89.4, "left": 22, "attrs": {} },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -337.66,
+      "left": 214.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 13,
+      "left": 191.15,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 49.6,
+      "left": 301.8,
+      "rotate": 180,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 3.4,
+      "left": 287.15,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 49.6,
+      "left": 205.8,
+      "rotate": 180,
+      "attrs": { "color": "limegreen" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.2", "bb1:tn.4", "black", [ "v48", "h-259.2" ] ],
+    [ "bb1:tn.25", "bb1:30b.h", "black", [ "v115.1", "h1.6" ] ],
+    [ "bb1:tn.16", "bb1:20b.h", "black", [ "v0" ] ],
+    [ "r2:1", "bb1:19b.h", "", [ "$bb" ] ],
+    [ "r2:2", "bb1:19t.d", "", [ "$bb" ] ],
+    [ "r1:1", "bb1:29b.g", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:29t.c", "", [ "$bb" ] ],
+    [ "esp:19", "bb1:29t.b", "red", [ "v67.2", "h38.4" ] ],
+    [ "esp:18", "bb1:19t.c", "limegreen", [ "v28.8", "h-76.8" ] ],
+    [ "led1:A", "bb1:29b.i", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:30b.i", "", [ "$bb" ] ],
+    [ "led2:A", "bb1:19b.i", "", [ "$bb" ] ],
+    [ "led2:C", "bb1:20b.i", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
